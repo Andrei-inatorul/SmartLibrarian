@@ -2,14 +2,14 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
-import './App.css'
+import {LoginPage} from './pages/LoginPage'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <h1 className='animate-bounce w-full h-full align-middle justify-center'>Hello site</h1>
+      <LoginPage />
     </>
   )
 }
