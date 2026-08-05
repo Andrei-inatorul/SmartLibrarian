@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Animal Farm",
+    "summary": "A group of farm animals overthrow their human owner, hoping to build a society based on equality and freedom. Over time, the pigs seize power and become just as oppressive as the humans they replaced, using propaganda and fear to control the other animals. The novel is an allegory for political corruption and the abuse of power. Main themes: power, corruption, equality, manipulation, totalitarianism."
+  },
+  {
+    "title": "1984",
+    "summary": "Winston Smith lives in a totalitarian state where every aspect of life is monitored by Big Brother. As he secretly rebels against the government, he discovers the devastating consequences of challenging an all-powerful regime. The novel explores the dangers of surveillance and the loss of individual freedom. Main themes: freedom, surveillance, totalitarianism, truth, oppression."
+  },
+  {
+    "title": "The Hobbit",
+    "summary": "Bilbo Baggins joins a group of dwarves on a dangerous quest to reclaim their homeland and treasure from the dragon Smaug. Throughout the journey, he faces countless challenges that help him discover his courage and intelligence. The adventure transforms him into a confident hero. Main themes: adventure, friendship, courage, personal growth."
+  },
+  {
+    "title": "The Lord of the Rings",
+    "summary": "Frodo Baggins is entrusted with the One Ring and sets out on a perilous journey to destroy it before the Dark Lord Sauron can reclaim it. Alongside loyal companions, he faces incredible dangers while fighting to save Middle-earth. The story highlights sacrifice, loyalty, and the battle between good and evil. Main themes: friendship, sacrifice, courage, good vs. evil, hope."
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "summary": "Scout Finch grows up in a small Southern town where her father, Atticus Finch, defends an innocent Black man falsely accused of a crime. Through her experiences, she learns about justice, empathy, and standing up for what is right despite prejudice. Main themes: justice, racism, empathy, courage, morality."
+  },
+  {
+    "title": "The Great Gatsby",
+    "summary": "Jay Gatsby devotes his life to winning back his lost love, Daisy Buchanan, while hiding behind a glamorous lifestyle filled with wealth and extravagant parties. His pursuit of an impossible dream ultimately leads to tragedy. Main themes: love, wealth, illusion, the American Dream, obsession."
+  },
+  {
+    "title": "Pride and Prejudice",
+    "summary": "Elizabeth Bennet and Mr. Darcy overcome misunderstandings, pride, and social expectations before realizing their love for one another. As they grow and change, they learn the importance of humility and honest judgment. Main themes: love, family, pride, prejudice, personal growth."
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "summary": "After being expelled from school, Holden Caulfield wanders New York City while struggling with loneliness, grief, and the transition into adulthood. His journey reflects the confusion and vulnerability of adolescence. Main themes: identity, loneliness, innocence, growing up, mental health."
+  },
+  {
+    "title": "Lord of the Flies",
+    "summary": "A group of boys stranded on a deserted island attempts to create their own society, but fear and the desire for power gradually lead to violence and chaos. The novel explores the fragile nature of civilization and human morality. Main themes: survival, power, civilization, human nature, fear."
+  },
+  {
+    "title": "Fahrenheit 451",
+    "summary": "Guy Montag is a firefighter whose job is to burn books in a society where independent thought is discouraged. After questioning the world around him, he begins preserving knowledge instead of destroying it. Main themes: censorship, freedom, knowledge, conformity, change."
+  },
+  {
+    "title": "The Alchemist",
+    "summary": "Santiago, a young shepherd, travels across the desert in search of a hidden treasure revealed in a dream. Along the way, he learns that pursuing one's dreams is more valuable than the destination itself. Main themes: destiny, dreams, perseverance, self-discovery, hope."
+  },
+  {
+    "title": "Harry Potter and the Philosopher's Stone",
+    "summary": "Harry Potter discovers he is a wizard and begins attending Hogwarts School of Witchcraft and Wizardry. As he makes new friends, he uncovers the mystery surrounding his past and confronts the dark wizard Voldemort. Main themes: friendship, courage, identity, good vs. evil, belonging."
+  },
+  {
+    "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "summary": "Four siblings enter the magical world of Narnia through a wardrobe and join the lion Aslan in the fight against the White Witch. Their adventure teaches them bravery, loyalty, and the importance of sacrifice. Main themes: courage, sacrifice, family, faith, good vs. evil."
+  },
+  {
+    "title": "Jane Eyre",
+    "summary": "Jane Eyre overcomes a difficult childhood and numerous hardships while searching for independence, love, and self-respect. Her relationship with Mr. Rochester challenges her values and inner strength. Main themes: independence, love, equality, resilience, morality."
+  },
+  {
+    "title": "Moby-Dick",
+    "summary": "Captain Ahab obsessively hunts the legendary white whale, Moby Dick, risking the lives of his crew in pursuit of revenge. His obsession ultimately leads to disaster. Main themes: obsession, revenge, fate, ambition, nature."
+  },
+  {
+    "title": "The Odyssey",
+    "summary": "After the Trojan War, Odysseus spends years trying to return home while facing monsters, gods, and countless dangers. His intelligence and determination help him survive and reunite with his family. Main themes: perseverance, loyalty, courage, homecoming, wisdom."
+  },
+  {
+    "title": "Dracula",
+    "summary": "Count Dracula leaves Transylvania in search of new victims, forcing a group of determined individuals to stop him before he spreads his evil. The novel helped define the modern vampire genre. Main themes: fear, good vs. evil, courage, mortality, the supernatural."
+  },
+  {
+    "title": "Frankenstein",
+    "summary": "Victor Frankenstein creates a living creature through science but abandons it, leading to tragedy for both creator and creation. The novel examines the consequences of irresponsible ambition and isolation. Main themes: ambition, responsibility, loneliness, humanity, science."
+  },
+  {
+    "title": "The Little Prince",
+    "summary": "A young prince travels from planet to planet, meeting unusual characters who teach him profound lessons about life, love, and human nature. The story reminds readers to value what truly matters. Main themes: friendship, love, innocence, imagination, meaning of life."
+  },
+  {
+    "title": "Don Quixote",
+    "summary": "Inspired by tales of chivalry, Don Quixote sets out to become a knight despite living in a world that no longer believes in such ideals. Together with his loyal companion Sancho Panza, he experiences humorous and touching adventures. Main themes: idealism, imagination, friendship, reality vs. illusion, perseverance."
+  }
+]
