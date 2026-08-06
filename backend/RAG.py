@@ -1,4 +1,5 @@
 import os
+import json
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,7 @@ class ChromaIndexer:
             api_key=api_key,
         )
 
-    def index_rezumate(self, file_path: str = "rezumate.json") -> int:
+    def index_summaries(self, file_path: str = "rezumate.json") -> int:
         path = Path(file_path)
         text = load_text(file_path)
         chunks = split_text(text)
@@ -111,6 +112,19 @@ class RAG:
             },
         ]
 
+    def get_summary_by_title(self, title: str) -> str:
+        print(f"[DEBUG]TOOL: Get summary by title called for title {title}!", flush=True)
+        normalized_title = title.strip()
+        if not normalized_title:
+            return "Title is required."
+
+        matches = self.search(query=f"Book title: {normalized_title}", top_k=3)
+        if not matches:
+            return "The available documents do not contain enough information."
+
+        ranked_matches = sorted(matches, key=lambda match: match.get("distance", 1.0))
+        return "\n\n---\n\n".join(match["text"] for match in ranked_matches)
+
     def search(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
         results = self.collection.query(
             query_texts=[query],
@@ -167,6 +181,8 @@ class RAG:
         - If the question begins with "[h]", provide a short conversation summary.
         - If the question begins with "[l]", return the number of messages in the
           conversation history.
+        - When the user asks for a summary of a specific book title, call the
+          get_summary_by_title tool.
         """
             },
             {
@@ -190,8 +206,40 @@ class RAG:
         response = self.openai_client.responses.create(
             model=self.model,
             input=input_payload,
+            tools=self.tools,
             max_output_tokens=max_output_tokens,
         )
+        print(f"[DEBUG]Response1: {response.output_text}!", flush=True)
+        tool_outputs = []
 
+        for output_item in getattr(response, "output", []):
+            if getattr(output_item, "type", "") != "function_call":
+                continue
+
+            if getattr(output_item, "name", "") != "get_summary_by_title":
+                continue
+
+            try:
+                arguments = json.loads(getattr(output_item, "arguments", "") or "{}")
+            except json.JSONDecodeError:
+                arguments = {}
+
+            tool_result = self.get_summary_by_title(str(arguments.get("title", "")))
+            tool_outputs.append(
+                {
+                    "type": "function_call_output",
+                    "call_id": output_item.call_id,
+                    "output": tool_result,
+                }
+            )
+
+        if tool_outputs:
+            response = self.openai_client.responses.create(
+                model=self.model,
+                previous_response_id=response.id,
+                input=tool_outputs,
+                max_output_tokens=max_output_tokens,
+            )
+            print(f"[DEBUG]Response2: {response.output_text}!", flush=True)
         return response.output_text
 

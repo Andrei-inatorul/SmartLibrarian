@@ -29,7 +29,7 @@ def _get_rag() -> RAG:
             database_path="./chroma_db",
             collection_name="summaries",
         )
-        indexer.index_rezumate("rezumate.json")
+        indexer.index_summaries("rezumate.json")
         _rag_ready = True
 
     if _rag is None:
