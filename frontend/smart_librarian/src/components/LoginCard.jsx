@@ -1,16 +1,14 @@
 import {useEffect, useState, useRef} from 'react';
+import {useAuth} from '../context/AuthContext.jsx';
 
 export function Login({setMode}) {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-
-    const handleLogin = () => {
-        console.log('Username:', username);
-        console.log('password:', password);
-    };
+    const [error, setError] = useState('');
+    const auth = useAuth();
 
     return (
-        <div className="w-full max-w-sm p-6 bg-[#ff000000] uppercase font-ndot2 transition-all duration-300 ease-in-out">
+        <div className="w-full max-w-sm p-6 bg-[#ff000000] uppercase font-ndot2 transition-all duration-300 ease-in-out text-white">
             <h2 className="text-2xl font-semibold mb-4 font-ndot2 text-white">
                 LOGIN
             </h2>
@@ -36,9 +34,16 @@ export function Login({setMode}) {
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full mt-1 p-2 rounded bg-transparent border border-white text-white"
                 />
-
+                <div className="text-sm font-bold font-lettera text-red underline mt-3 animate-pulse">
+                    {error}
+                </div>
                 <button
-                    onClick={handleLogin}
+                    onClick={()=> {
+                        auth.login(username, password).catch((err) => {
+                            setError(err.message);
+                            console.log("[ERR:] ", err);
+                        })
+                    }}
                     className="w-full py-2 px-4 border border-white text-white rounded hover:inset-shadow-sm hover:inset-shadow-white duration-300 transition ease-in-out mt-4"
                 >
                     Login
@@ -63,19 +68,19 @@ export function Register({setMode}) {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [email, setEmail] = useState('');
-
-    const handleRegister = () => {
-        console.log('Username:', username);
-        console.log('Password:', password);
-        console.log('Confirm Password:', confirmPassword);
-        console.log('Email:', email);
-    };
-
+    const [error, setError] = useState('');
+    const hasError = error !== "";
+    const auth = useAuth();
     return (
         <div className="w-full max-w-sm p-6 text-white font-ndot2 uppercase transition-all duration-300 ease-in-out">
             <h2 className="text-2xl font-semibold mb-4">Register</h2>
             <div className="mb-4">
-                <label htmlFor="reg-username" className="block text-sm font-medium">
+                <label htmlFor="reg-username"
+                       className={`block text-sm font-medium 
+                            ${(!username && hasError) ? "text-red-700" : "text-white"}
+                            `
+                       }
+                >
                     Username
                 </label>
                 <input
@@ -83,10 +88,19 @@ export function Register({setMode}) {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full mt-1 p-2 rounded border border-gray-300"
+                    className={
+                        `w-full mt-1 p-2 rounded border 
+                        ${(!username && hasError)?"border-red-700":"border-gray-300"}` // red if username is left empty and there is an error
+                                                                                        // (don t show the first the time component loads)
+                }
                 />
 
-                <label htmlFor="reg-password" className="block text-sm font-medium mt-3">
+                <label htmlFor="reg-password"
+                       className={`block text-sm font-medium mt-3
+                        ${(!password && hasError) ? "text-red-700" : "text-white"}
+                       `
+                    }
+                >
                     Password
                 </label>
                 <input
@@ -94,10 +108,16 @@ export function Register({setMode}) {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full mt-1 p-2 rounded border border-gray-300"
+                    className={
+                        `w-full mt-1 p-2 rounded border 
+                        ${(!password && hasError) ? "text-red-700" : "text-white"}`
+                }
                 />
 
-                <label htmlFor="confirmPassword" className="block text-sm font-medium mt-3">
+                <label htmlFor="confirmPassword"
+                       className={`block text-sm font-medium mt-3
+                                    ${((!confirmPassword || confirmPassword !== password) && hasError) ? "text-red-700" : "text-white"}`
+                }>
                     Confirm Password
                 </label>
                 <input
@@ -105,10 +125,16 @@ export function Register({setMode}) {
                     id="confirmPassword"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full mt-1 p-2 rounded border border-gray-300"
+                    className={
+                        `w-full mt-1 p-2 rounded border 
+                        ${((!confirmPassword || confirmPassword !== password) && hasError) ? "text-red-700" : "text-white"}`
+                    }
                 />
 
-                <label htmlFor="email" className="block text-sm font-medium mt-3">
+                <label htmlFor="email" className={
+                    `block text-sm font-medium mt-3 
+                    ${(!email && hasError) ? "text-red-700" : "text-white"}`
+                }>
                     Email
                 </label>
                 <input
@@ -116,12 +142,34 @@ export function Register({setMode}) {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full mt-1 p-2 rounded border border-gray-300"
+                    className={
+                        `w-full mt-1 p-2 rounded border 
+                        ${(!email && hasError) ? "text-red-700" : "text-white"}`
+                }
                 />
+                <div>
+                    {error}
+                </div>
 
                 <button
-                    onClick={handleRegister}
-                    className="w-full py-2 px-4 border border-white text-white rounded hover:bg-blue-600 mt-4"
+                    onClick={
+                        async () => {
+                            try {
+                                const result = await auth.register(
+                                    username,
+                                    email,
+                                    password,
+                                    confirmPassword
+                                )
+
+                                console.log("result ", result);
+                                setMode("login");
+                            } catch (err) {
+                                setError(err.message);
+                            }
+                        }
+                    }
+                    className="w-full py-2 px-4 border border-white text-white rounded hover:inset-shadow-sm hover:inset-shadow-white duration-300 transition ease-in-out mt-4"
                 >
                     Register
                 </button>
@@ -184,7 +232,8 @@ export function LoginCard() {
 
     return (
         <>
-            <div className={`relative transition-all duration-300 ease-in-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10/12'}`}>
+            <div className={`relative transition-all duration-300 ease-in-out 
+            ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10/12'}`}>
                 <div
                     ref={cardRef}
                     className="relative p-6 border-2 border-white/30 rounded-3xl inset-shadow-sm

@@ -6,8 +6,8 @@ export function LoginPage() {
         <>
         <TitleCard />
         <div
-            className="w-full h-full flex flex-col items-center justify-center min-h-screen bg-cover"
-            style={{ backgroundImage: `url('/wave-bg.svg')` }}
+            className="w-full h-full flex flex-col items-center justify-center min-h-full bg-cover"
+            style={{ backgroundImage: `url('/bg-steps.svg')` }}
         >
             <LoginCard />
         </div>

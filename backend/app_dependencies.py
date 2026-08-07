@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import jwt
 import pyodbc
 from dotenv import load_dotenv
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Response, status
 from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
 
@@ -31,6 +31,7 @@ DB_TRUST_CERTIFICATE = os.getenv(
 
 JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_ALGORITHM = "HS256"
+ACCESS_TOKEN_TTL = timedelta(hours=1)
 
 if not JWT_SECRET:
     raise RuntimeError("JWT_SECRET is missing from the .env file")
@@ -82,7 +83,7 @@ def get_connection():
 def create_token(user_id: int):
     payload = {
         "sub": str(user_id),
-        "exp": datetime.now(timezone.utc) + timedelta(hours=1),
+        "exp": datetime.now(timezone.utc) + ACCESS_TOKEN_TTL,
     }
 
     return jwt.encode(
@@ -94,6 +95,7 @@ def create_token(user_id: int):
 
 def get_current_user_id(
     token: str = Depends(oauth2_scheme),
+    response: Response = None,
 ) -> int:
     credentials_error = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -113,7 +115,13 @@ def get_current_user_id(
         if subject is None:
             raise credentials_error
 
-        return int(subject)
+        user_id = int(subject)
+
+        if response is not None:
+            response.headers["X-Access-Token"] = create_token(user_id)
+            response.headers["X-Token-Type"] = "bearer"
+
+        return user_id
 
     except (jwt.InvalidTokenError, ValueError, TypeError):
         raise credentials_error

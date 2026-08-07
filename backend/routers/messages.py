@@ -1,10 +1,14 @@
+import base64
+import io
 from typing import Literal
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
 from app_dependencies import get_connection, get_current_user_id
 from RAG import ChromaIndexer, RAG
+from loaders import load_banned_terms, redact_banned_terms
 
 router = APIRouter()
 
@@ -14,6 +18,16 @@ MAX_HISTORY_LIMIT = 100
 _rag: RAG | None = None
 _rag_ready = False
 
+try:
+    _banned_single_terms, _banned_phrases = load_banned_terms(
+        str(Path(__file__).resolve().parent.parent / "banned_words.txt")
+    )
+except FileNotFoundError:
+    _banned_single_terms, _banned_phrases = set(), []
+
+
+def _sanitize_text(text: str) -> str:
+    return redact_banned_terms(text, _banned_single_terms, _banned_phrases)[0]
 
 def _get_rag() -> RAG:
     global _rag, _rag_ready
@@ -65,6 +79,8 @@ def create_message(
             status_code=422,
             detail="Only user messages can be created from this endpoint",
         )
+
+    message_text = _sanitize_text(message_text)
 
     connection = get_connection()
 
@@ -142,6 +158,52 @@ def create_message(
     finally:
         connection.close()
 
+class TranscribeRequest(BaseModel):
+    audio: str
+
+
+@router.post(
+    "/transcribe",
+    status_code=200,
+)
+def transcribe_audio(
+        body: TranscribeRequest,
+        user_id: int = Depends(get_current_user_id),
+):
+    rag = _get_rag()
+
+    payload = body.audio.strip()
+    if not payload:
+        raise HTTPException(status_code=422, detail="Audio payload cannot be empty")
+
+    if "," in payload and payload.lower().startswith("data:"):
+        payload = payload.split(",", 1)[1]
+
+    try:
+        audio_bytes = base64.b64decode(payload, validate=True)
+    except Exception:
+        raise HTTPException(status_code=422, detail="Invalid base64 audio payload")
+
+    if not audio_bytes:
+        raise HTTPException(status_code=422, detail="Decoded audio is empty")
+
+    audio_file = io.BytesIO(audio_bytes)
+    audio_file.name = "audio.wav"
+
+    try:
+        transcribed_audio = rag.openai_client.audio.transcriptions.create(
+            model="gpt-transcribe",
+            file=audio_file,
+        )
+    except Exception as error:
+        print(f"[ERROR] Transcription failed: {error}", flush=True)
+        raise HTTPException(status_code=503, detail="Transcription service unavailable")
+
+    text = getattr(transcribed_audio, "text", "").strip()
+    if not text:
+        raise HTTPException(status_code=502, detail="Transcription returned empty text")
+
+    return text
 
 @router.post(
     "/conversations/{conversation_id}/answer",

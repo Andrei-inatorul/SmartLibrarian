@@ -1,17 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import {LoginPage} from './pages/LoginPage'
+import {useAuth} from "./context/AuthContext.jsx";
+import {ConversationPage} from "./pages/ConversationPage.jsx";
 
 function App() {
-  const [count, setCount] = useState(0)
+    const auth = useAuth()
+    const user = auth.user;
+    if(!user){
+        return (
+            <>
+                <LoginPage />
+            </>
+        );
+    } else
+    {
+        return(
+            <>
+                <ConversationPage></ConversationPage>
 
-  return (
-    <>
-      <LoginPage />
-    </>
-  )
+            </>
+        );
+    }
+
 }
 
 export default App
